@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de donación</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', sans-serif; background: transparent; padding: 1rem; }
+  .card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; }
+  .title { font-size: 17px; font-weight: 500; color: #0075d8; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 0.5px solid #e0e0e0; }
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+  .field input { width: 100%; padding: 8px 12px; font-size: 15px; border: 0.5px solid #ccc; border-radius: 8px; background: #f7f7f7; color: #222; }
+  .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radio-opt { padding: 8px 16px; border: 0.5px solid #ccc; border-radius: 8px; cursor: pointer; font-size: 14px; color: #444; background: #f7f7f7; user-select: none; }
+  .radio-opt.selected { border-color: #0075d8; background: #e6f1fb; color: #0c447c; font-weight: 500; }
+  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.25rem; }
+  .metric { background: #f7f7f7; border-radius: 8px; padding: 0.85rem 1rem; }
+  .metric-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+  .metric-value { font-size: 20px; font-weight: 500; color: #0075d8; }
+  .metric-value.green { color: #3B6D11; }
+  .note { font-size: 12px; color: #888; margin-top: 0.75rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">Calculadora de donación a la cooperadora</div>
+  <div class="field">
+    <label>Cantidad de alumnos</label>
+    <input type="number" id="don-alumnos" value="300" min="1" max="2000">
+  </div>
+  <div class="field">
+    <label>Medio de pago</label>
+    <div class="radio-group">
+      <div class="radio-opt selected" id="opt-efectivo">Efectivo</div>
+      <div class="radio-opt" id="opt-qr">Cuenta DNI / QR</div>
+    </div>
+  </div>
+  <div class="results">
+    <div class="metric">
+      <div class="metric-label">Precio por kit</div>
+      <div class="metric-value" id="don-precio">$15.000</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Donación por alumno</div>
+      <div class="metric-value" id="don-unit">$2.250</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Donación total estimada</div>
+      <div class="metric-value green" id="don-total">$675.000</div>
+    </div>
+  </div>
+  <p class="note">Estimación basada en el 100% de participación. El monto real depende de la cantidad de familias que adquieran el kit.</p>
+</div>
+<script>
+  var pago = 'efectivo';
+  document.getElementById('opt-efectivo').addEventListener('click', function() {
+    pago = 'efectivo';
+    document.getElementById('opt-efectivo').className = 'radio-opt selected';
+    document.getElementById('opt-qr').className = 'radio-opt';
+    calcular();
+  });
+  document.getElementById('opt-qr').addEventListener('click', function() {
+    pago = 'qr';
+    document.getElementById('opt-efectivo').className = 'radio-opt';
+    document.getElementById('opt-qr').className = 'radio-opt selected';
+    calcular();
+  });
+  document.getElementById('don-alumnos').addEventListener('input', calcular);
+  function calcular() {
+    var alumnos = parseInt(document.getElementById('don-alumnos').value) || 0;
+    var precio = pago === 'efectivo' ? 15000 : 18000;
+    var donUnit = pago === 'efectivo' ? 2250 : 2700;
+    var total = alumnos * donUnit;
+    document.getElementById('don-precio').textContent = '$' + precio.toLocaleString('es-AR');
+    document.getElementById('don-unit').textContent = '$' + donUnit.toLocaleString('es-AR');
+    document.getElementById('don-total').textContent = '$' + total.toLocaleString('es-AR');
+  }
+  calcular();
+</script>
+</body>
+</html>
